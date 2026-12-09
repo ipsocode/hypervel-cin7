@@ -1,0 +1,37 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Read configuration with the typed getter that matches the values this caller accepts\.$#'
+			identifier: hypervel.untypedConfigRead
+			count: 1
+			path: src/Cin7Connector.php
+
+		-
+			message: '#^Read configuration with the typed getter that matches the values this caller accepts\.$#'
+			identifier: hypervel.untypedConfigRead
+			count: 5
+			path: src/Cin7Manager.php
+
+		-
+			message: '#^Model property Ipsocode\\Cin7\\Sync\\Payload\:\:\$guarded should be replaced by attribute \#\[Unguarded\]\.$#'
+			identifier: hypervel.legacyModelProperty
+			count: 1
+			path: src/Sync/Payload.php
+
+		-
+			message: '#^Model property Ipsocode\\Cin7\\Sync\\Payload\:\:\$table should be replaced by attribute \#\[Table\(self\:\:TABLE\)\]\.$#'
+			identifier: hypervel.legacyModelProperty
+			count: 1
+			path: src/Sync/Payload.php
+
+		-
+			message: '#^Queue property Ipsocode\\Cin7\\Sync\\Pull\:\:\$tries should be replaced by attribute \#\[Tries\(self\:\:TRIES\)\]\.$#'
+			identifier: hypervel.legacyQueueProperty
+			count: 1
+			path: src/Sync/Pull.php
+
+		-
+			message: '#^Read configuration with the typed getter that matches the values this caller accepts\.$#'
+			identifier: hypervel.untypedConfigRead
+			count: 5
+			path: src/Sync/SyncConfig.php
