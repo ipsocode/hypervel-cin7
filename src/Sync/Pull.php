@@ -32,6 +32,7 @@ class Pull implements ShouldQueue, ShouldBeUnique
      */
     public const array BACKOFF = [300, 900];
 
+    // @phpstan-ignore hypervel.legacyQueueProperty (the public property is part of the job's surface, which callers read)
     public int $tries = self::TRIES;
 
     public int $timeout;

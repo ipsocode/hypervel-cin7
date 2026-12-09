@@ -39,6 +39,7 @@ class SyncConfig
      */
     public static function cron(): ?string
     {
+        // @phpstan-ignore hypervel.untypedConfigRead (anything but a non-blank string means none)
         return self::expression(config('cin7.sync.cron'));
     }
 
@@ -50,6 +51,7 @@ class SyncConfig
      */
     public static function modules(): array
     {
+        // @phpstan-ignore hypervel.untypedConfigRead (a string or a list is accepted, and null gets its own error)
         return self::resolve((array) (config('cin7.sync.modules') ?? throw new InvalidArgumentException(
             'Configuration value for key [cin7.sync.modules] must be a string or an array, NULL given.',
         )));
@@ -113,6 +115,7 @@ class SyncConfig
      */
     public static function full(): ?string
     {
+        // @phpstan-ignore hypervel.untypedConfigRead (anything but a non-blank string means none)
         return self::expression(config('cin7.sync.full'));
     }
 
@@ -172,6 +175,7 @@ class SyncConfig
      */
     public static function queue(): ?string
     {
+        // @phpstan-ignore hypervel.untypedConfigRead (anything but a non-blank string means none)
         return self::name(config('cin7.sync.queue'));
     }
 
@@ -190,6 +194,7 @@ class SyncConfig
      */
     public static function connection(): ?string
     {
+        // @phpstan-ignore hypervel.untypedConfigRead (anything but a non-blank string means none)
         return self::name(config('cin7.sync.connection'));
     }
 

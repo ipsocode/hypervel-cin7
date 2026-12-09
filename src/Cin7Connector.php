@@ -177,6 +177,7 @@ final class Cin7Connector extends Connector implements HasPagination
      */
     public function limiterStore(): string
     {
+        // @phpstan-ignore hypervel.untypedConfigRead (anything but a non-blank string falls through to the next store)
         $configured = config('saloon.rate_limiter.store');
 
         foreach ([$this->rateLimitStore, $configured] as $store) {
