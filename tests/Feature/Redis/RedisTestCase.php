@@ -44,6 +44,10 @@ abstract class RedisTestCase extends TestCase
         $this->redisProxy = m::mock(RedisProxy::class);
         $this->redisConnection = m::mock(RedisConnection::class);
 
+        // The limiters and the cache store ask the proxy whether it is queueing a pipeline or a transaction first.
+        $this->redisProxy->shouldReceive('isQueueing')->andReturnFalse()->byDefault();
+        $this->redisProxy->shouldReceive('ensureNotQueueing')->andReturnSelf()->byDefault();
+
         Redis::shouldReceive('connection')->andReturn($this->redisProxy);
     }
 
