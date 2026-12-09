@@ -46,13 +46,16 @@ class Cin7Manager
 
     private function build(string $name): Cin7Connector
     {
+        // @phpstan-ignore hypervel.untypedConfigRead (null may mean the implicit default connection, and a non-array gets its own error below)
         $connection = config('cin7.connections.' . $name);
 
         // The top-level keys are the implicit `default` connection, so an unconfigured
         // application keeps working on the keys it already has.
         if ($connection === null && $name === 'default') {
             $connection = [
+                // @phpstan-ignore hypervel.untypedConfigRead (credential() casts the value and reports a missing one itself)
                 'account_id' => config('cin7.account_id'),
+                // @phpstan-ignore hypervel.untypedConfigRead (credential() casts the value and reports a missing one itself)
                 'application_key' => config('cin7.application_key'),
             ];
         }
@@ -66,6 +69,7 @@ class Cin7Manager
         $rateLimit = is_array($connection['rate_limit'] ?? null) ? $connection['rate_limit'] : [];
         // A blank store, such as `CIN7_RATE_STORE=` in `.env`, is left out too; one that is still
         // blank is unset, so the connector falls back to `saloon.rate_limiter.store`.
+        // @phpstan-ignore hypervel.untypedConfigRead (a string-castable store name or null is accepted)
         $store = array_key_exists('store', $rateLimit) && $rateLimit['store'] !== '' ? $rateLimit['store'] : config('cin7.rate_limit.store');
 
         if ($store === '') {
@@ -143,6 +147,7 @@ class Cin7Manager
         $value = $connection[$key] ?? null;
 
         if ($value === null || $value === '') {
+            // @phpstan-ignore hypervel.untypedConfigRead (an int or a string is accepted, and blank means unset)
             $value = config('cin7.' . $key);
         }
 

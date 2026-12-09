@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Ipsocode\Cin7\Sync;
 
 use Hypervel\Data\Data;
+use Hypervel\Database\Eloquent\Attributes\Table;
+use Hypervel\Database\Eloquent\Attributes\Unguarded;
 use Hypervel\Database\Eloquent\Builder;
 use Hypervel\Database\Eloquent\Model;
 use Hypervel\Support\CarbonImmutable;
@@ -28,13 +30,11 @@ use Ipsocode\Cin7\Cin7Connector;
  *
  * @see src/docs/sync.md
  */
+#[Table(self::TABLE)]
+#[Unguarded]
 class Payload extends Model
 {
     public const string TABLE = 'cin7_sync_payloads';
-
-    protected ?string $table = self::TABLE;
-
-    protected array $guarded = [];
 
     public function getConnectionName(): ?string
     {
